@@ -1549,8 +1549,15 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <!-- GoatCounter analytics (no cookies). Visits that land on #product come from the printed QR codes. -->
 <script>
+  // Printed business cards point at /peter, /jeff or /jacob, which forward here as /?qr=card-<name>#product.
+  // Record that label, then tidy the address bar back to /#product.
+  var ewQr = (new URLSearchParams(location.search).get('qr') || '').replace(/[^a-z0-9-]/g, '');
+  if (ewQr && history.replaceState) history.replaceState(null, '', '/' + location.hash);
   window.goatcounter = {
-    path: function (p) { return location.hash === '#product' ? p + '#product' : p; }
+    path: function (p) {
+      if (ewQr) return '/' + ewQr;
+      return location.hash === '#product' ? p + '#product' : p;
+    }
   };
 </script>
 <script data-goatcounter="https://jacobforcier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
