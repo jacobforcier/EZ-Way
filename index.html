@@ -175,6 +175,7 @@
     .demo video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 78vh; background: #0f1a24; border-radius: 6px; margin: 0 auto; }
     .demo h2 { font-size: clamp(30px, 4vw, 42px); margin: 10px 0 14px; }
     .demo p { color: var(--pale); }
+    .drop-btn { margin-top: 16px; }
     .steps { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 16px; counter-reset: s; }
     .steps li { display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: start; counter-increment: s; }
     .steps li::before { content: counter(s); width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold-on-navy); color: var(--gold-on-navy); display: grid; place-items: center; font: 20px/1 var(--serif); }
@@ -392,14 +393,15 @@
   <!-- DEMO: printed QR codes land here (#product). Keep this id. -->
   <section class="navy demo" id="product" aria-labelledby="demo-h">
     <div class="wrap">
-      <video controls playsinline preload="metadata" poster="images/demo-poster.jpg" aria-label="Demo video: Peter Forcier, the inventor, shows how the #30 Catcher+ hooks on and sets up under the tank">
+      <video id="demo-video" controls playsinline preload="metadata" poster="images/demo-poster.jpg" aria-label="Demo video: Peter Forcier, the inventor, hooks the #30 Catcher+ on, then unscrews an Extrol tank into it">
         <source src="DemoVideo.mp4" type="video/mp4"/>
         <a href="DemoVideo.mp4">Download the demo video</a>
       </video>
       <div id="how">
         <div class="eyebrow">Watch it work</div>
         <h2 id="demo-h">One tech. One tank. No water on the floor.</h2>
-        <p>Here's Peter, the inventor, showing how it hooks on and sets up under the tank.</p>
+        <p>Here's Peter, the inventor, hooking it on and unscrewing a tank into it. The tank drops into the bag at 1:07.</p>
+        <button type="button" class="btn btn-ghost drop-btn" id="watch-drop"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the drop (1:02)</button>
         <ol class="steps">
           <li><div><b>Hook it on</b><span>Two steel S-hooks go over the supply pipe. Set the height with the nylon straps and cam buckles so the bag sits right under the tank.</span></div></li>
           <li><div><b>Unscrew the tank</b><span>It drops into the rip-resistant mesh bag, water and all.</span></div></li>
@@ -682,6 +684,18 @@
     if (Math.abs(top - want) > 4) el.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   addEventListener('load', function () { setTimeout(land, 60); setTimeout(land, 900); });
+})();
+
+// "Watch the drop": jump the demo to the unscrew-and-drop moment
+(function () {
+  var b = document.getElementById('watch-drop'), v = document.getElementById('demo-video');
+  if (!b || !v) return;
+  b.addEventListener('click', function () {
+    var go = function () { try { v.currentTime = 62; } catch (e) {} v.play().catch(function () {}); };
+    v.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'watch-drop', title: 'Watched the drop', event: true });
+  });
 })();
 
 // Fleet calculator
