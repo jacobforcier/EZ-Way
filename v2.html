@@ -190,6 +190,14 @@
     .fact { background: var(--navy); color: #fff; border-radius: 6px; padding: 24px; display: grid; gap: 8px; align-content: start; }
     .fact .big { font: 54px/1 var(--serif); color: var(--gold-on-navy); }
     .fact p { color: var(--pale); }
+    .cmp { display: grid; gap: 6px; margin-top: 6px; }
+    .cmp-row { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; color: var(--pale); }
+    .cmp-row b { color: #fff; font-family: var(--serif); font-weight: 400; font-size: 20px; }
+    .cmp-track { height: 26px; background: var(--navy-2); border-radius: 3px; overflow: hidden; margin-bottom: 6px; }
+    .cmp-track i { display: block; height: 100%; border-radius: 3px; }
+    .cmp-track .claim { width: 100%; background: var(--risk); }
+    .cmp-track .cat { width: max(5px, .14%); background: var(--gold-on-navy); }
+    .cmp-note { font-size: 15px; color: var(--pale); }
     .fact-btn { justify-self: start; margin-top: 6px; color: #fff; border-color: var(--pale); }
     .fact-btn:hover { background: var(--navy-2); }
     .fact cite { font-style: normal; font-size: 13px; color: #9fb3c4; }
@@ -396,7 +404,14 @@
         </div>
         <div class="fact">
           <div class="big">$100,000+</div>
-          <p>One heating company told us it had two techs out on workers' comp at the same time. One of those claims had already passed $100,000. A Catcher+ is $140.</p>
+          <p>That's what one injury claim could cost. A Catcher+ costs $140.</p>
+          <div class="cmp" aria-label="Cost comparison: one injury claim, $100,000 or more, versus one Catcher+, $140">
+            <div class="cmp-row"><span>One injury claim</span><b>$100,000+</b></div>
+            <div class="cmp-track"><i class="claim"></i></div>
+            <div class="cmp-row"><span>One Catcher+</span><b>$140</b></div>
+            <div class="cmp-track"><i class="cat"></i></div>
+            <p class="cmp-note">That claim would buy more than 700 of them.</p>
+          </div>
           <a class="btn fact-btn" href="#fleet">Put one on every truck</a>
         </div>
       </div>
@@ -606,7 +621,7 @@
 <footer>
   <div class="wrap">
     <div><b style="color:#fff">Easy Way LLC</b> · Safety Made Simple · Marlborough, NH · <a href="tel:+16037621850" data-goatcounter-click="tap-to-call" data-goatcounter-title="Tapped phone number">(603) 762-1850</a> · <a href="mailto:EasyWay30LLC@gmail.com">EasyWay30LLC@gmail.com</a></div>
-    <div class="legal">© 2025–2026 Easy Way LLC. Extrol is a registered trademark of Amtrol Inc. Not affiliated. Company names above are listed as users or inquirers, not endorsements. Shoulder-injury figure: NCCI (2023). The $100,000 claim was reported to us by a heating company.</div>
+    <div class="legal">© 2025–2026 Easy Way LLC. Extrol is a registered trademark of Amtrol Inc. Not affiliated. Company names above are listed as users or inquirers, not endorsements. Shoulder-injury figure: NCCI (2023).</div>
   </div>
 </footer>
 
