@@ -260,10 +260,11 @@
     .calc-note, .fine-sm { font-size: 14px; color: var(--steel); }
     .fine-sm { margin-top: 14px; }
     .hero-links { display: flex; flex-wrap: wrap; gap: 0 20px; }
-    .tiers { display: grid; gap: 12px; }
-    .tier { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; background: var(--white); display: grid; gap: 4px; }
-    .tier b { font-size: 18px; }
-    .tier span { color: var(--steel); font-size: 15px; }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 22px 0 6px; padding: 0; list-style: none; }
+    .tier { border: 1px solid var(--line); border-radius: 6px; padding: 14px 14px 12px; background: var(--white); display: grid; gap: 2px; }
+    .tier small { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--steel); }
+    .tier b { font: 30px/1.1 var(--serif); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tier span { color: var(--steel); font-size: 14px; }
     .tier.feature { border: 2px solid var(--blue); }
     @media (max-width: 900px) { .fleet .wrap { grid-template-columns: 1fr; gap: 24px; } }
 
@@ -369,6 +370,7 @@
             <li>Ships within 3 business days</li>
             <li>30-day returns</li>
             <li>$15 flat shipping</li>
+            <li>$130 each for 10+, $120 each for 20+</li>
             <li>Free local delivery within 30 miles of Marlborough, NH</li>
           </ul>
           <div class="hero-links">
@@ -453,6 +455,11 @@
         <div class="eyebrow">For owners &amp; service managers</div>
         <h2 class="sec-h" id="fleet-h">Put one on every truck</h2>
         <p class="lede">With a Catcher+ in every van, no tank swap waits on a second tech, and nobody catches the weight. Tell us how many trucks you run and we'll set up the order. <b>Purchase orders welcome.</b></p>
+        <ul class="tiers" aria-label="Fleet pricing">
+          <li class="tier"><small>1&ndash;9 trucks</small><b>$140</b><span>each</span></li>
+          <li class="tier"><small>10&ndash;19 trucks</small><b>$130</b><span>each, save $10 a truck</span></li>
+          <li class="tier feature"><small>20+ trucks</small><b>$120</b><span>each, save $20 a truck</span></li>
+        </ul>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-crew="1">Ask about fleet orders</a>
           <a class="btn btn-ghost" href="tel:+16037621850" data-goatcounter-click="tap-to-call" data-goatcounter-title="Tapped phone number">Call (603) 762-1850</a>
@@ -463,12 +470,12 @@
         <label for="trucks">How many trucks in your fleet?</label>
         <div class="calc-ctl"><input type="range" id="trucks" min="1" max="60" step="1" value="10"/><output id="trucksOut" for="trucks">10</output></div>
         <div class="calc-a">
-          <div><span>Outfit every truck</span><b id="fleetCost">$1,400</b></div>
-          <div><span>Share of one $100,000 claim</span><b id="fleetPct" class="pct">1.4%</b></div>
+          <div><span>Outfit every truck</span><b id="fleetCost">$1,300</b></div>
+          <div><span>Share of one $100,000 claim</span><b id="fleetPct" class="pct">1.3%</b></div>
         </div>
         <div class="cb"><span>One injury claim</span><i class="cb-claim"></i></div>
-        <div class="cb"><span>Your fleet</span><i class="cb-fleet" id="fleetBar" style="width:1.4%"></i></div>
-        <p class="calc-note">At $140 each, before shipping. In stock, ships within 3 business days.</p>
+        <div class="cb"><span>Your fleet</span><i class="cb-fleet" id="fleetBar" style="width:1.3%"></i></div>
+        <p class="calc-note" id="fleetNote">At $130 each (10+ price), before shipping. In stock, ships within 3 business days.</p>
       </div>
     </div>
   </section>
@@ -528,7 +535,7 @@
           <tr><th scope="row">Also holds</th><td>A 5-gallon bucket, to catch water when you cut a pipe</td></tr>
           <tr><th scope="row">Patent</th><td>U.S. patented</td></tr>
           <tr><th scope="row">Made in</th><td>The USA</td></tr>
-          <tr><th scope="row">Price</th><td>$140 per truck · $15 flat shipping · free delivery within 30 miles</td></tr>
+          <tr><th scope="row">Price</th><td>$140 per truck · $130 each for 10+ · $120 each for 20+ · $15 flat shipping · free delivery within 30 miles</td></tr>
         </table>
       </div>
     </div>
@@ -558,7 +565,7 @@
     <div class="wrap">
       <div class="eyebrow">Questions techs ask</div>
       <h2 class="sec-h" id="faq-h">FAQ</h2>
-      <details open><summary>Can I buy one for every truck?</summary><p>Yes. <a href="#contact" data-crew="1">Tell us how many trucks you run</a> or call (603) 762-1850, and we'll set up the order.</p></details>
+      <details open><summary>Can I buy one for every truck?</summary><p>Yes, and the price drops as the fleet grows: $140 each for 1&ndash;9, $130 each for 10&ndash;19, and $120 each for 20 or more. <a href="#contact" data-crew="1">Tell us how many trucks you run</a> or call (603) 762-1850, and we'll set up the order.</p></details>
       <details><summary>Can we pay with a purchase order?</summary><p>Yes. Email your PO to <a href="mailto:EasyWay30LLC@gmail.com">EasyWay30LLC@gmail.com</a> or call (603) 762-1850, and we'll take care of it.</p></details>
       <details><summary>Will it hold a full #60 tank?</summary><p>Yes. A waterlogged #60 weighs close to 80 lbs. The Catcher+ is rated for 250 lbs, about three times that.</p></details>
       <details><summary>How does it attach?</summary><p>Two steel S-hooks go over the supply pipe the tank screws into. The nylon straps and cam buckles set the height, so the bag sits right under the tank.</p></details>
@@ -597,7 +604,7 @@
             <select id="cf-type" name="customer_type"><option value="">Select one</option><option>Owner / service manager</option><option>Safety or operations manager</option><option>Supply house</option><option>Service technician</option><option>Other</option></select>
           </div>
           <div class="field"><label for="cf-qty">How many?</label>
-            <select id="cf-qty" name="quantity"><option>1</option><option>2–4</option><option>5–10</option><option>10+</option></select>
+            <select id="cf-qty" name="quantity"><option>1</option><option>2–9</option><option>10–19</option><option>20+</option></select>
           </div>
         </div>
         <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" placeholder="Questions, crew orders, supply-house pricing…"></textarea></div>
@@ -703,7 +710,8 @@
 (function () {
   var t = document.getElementById('trucks'); if (!t) return;
   function upd() {
-    var n = +t.value, cost = n * 140, pct = cost / 1000;
+    var n = +t.value, each = n >= 20 ? 120 : n >= 10 ? 130 : 140, cost = n * each, pct = cost / 1000;
+    document.getElementById('fleetNote').textContent = 'At $' + each + ' each' + (n >= 20 ? ' (20+ price)' : n >= 10 ? ' (10+ price)' : '') + ', before shipping. In stock, ships within 3 business days.';
     document.getElementById('trucksOut').textContent = n;
     document.getElementById('fleetCost').textContent = '$' + cost.toLocaleString('en-US');
     document.getElementById('fleetPct').textContent = (pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '%';
