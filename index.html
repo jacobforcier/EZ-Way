@@ -266,6 +266,12 @@
     .tier b { font: 30px/1.1 var(--serif); font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
     .tier span { color: var(--steel); font-size: 14px; }
     .tier.feature { border: 2px solid var(--blue); }
+    /* ── customer reviews (section is commented out until the first real review) ── */
+    .quotes .wrap { display: grid; gap: 18px; }
+    .quote-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+    .quote-list li { border: 1px solid var(--line); border-radius: 6px; padding: 20px; background: var(--white); }
+    .quote-list blockquote { margin: 0 0 12px; font: 20px/1.4 var(--serif); color: var(--ink); }
+    .quote-list cite { font-style: normal; font-size: 15px; color: var(--steel); }
     @media (max-width: 900px) { .fleet .wrap { grid-template-columns: 1fr; gap: 24px; } }
 
     /* ── founder ── */
@@ -560,6 +566,21 @@
     </div>
   </section>
 
+  <!-- CUSTOMER REVIEWS: hidden until the first real review.
+       Reviews arrive in EasyWay30LLC@gmail.com (subject "New Catcher+ review: <company>") from easyway30.com/review.
+       Post only reviews whose sender ticked the permission box. To publish: remove the comment markers around
+       the <section> below, and add one <li> per review (first name, role, company, town).
+  <section class="quotes" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap">
+      <h2 class="sec-h" id="reviews-h">What heating companies say</h2>
+      <ul class="quote-list">
+        <li><blockquote>"Review text goes here."</blockquote><cite><b>First name</b>, Role · Company, Town, ST</cite></li>
+      </ul>
+      <p class="fine-sm">Customers who send a review get $50 off their next order. <a href="/review">Leave a review</a></p>
+    </div>
+  </section>
+  -->
+
   <!-- FAQ -->
   <section class="faq" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
@@ -575,6 +596,7 @@
       <details><summary>What if it's not right for us?</summary><p>You have 30 days from delivery. If it's unused and in its original packaging, email <a href="mailto:EasyWay30LLC@gmail.com">EasyWay30LLC@gmail.com</a> to start a return. Return shipping is paid by the buyer. Damaged, defective or wrong item? Tell us right away and we'll make it right. <a href="/returns">Full return policy</a>.</p></details>
       <details><summary>Does it fit other brands of expansion tank?</summary><p>Yes. It fits other brands' expansion tanks in the same size range as the #30 and #60, not just Extrol.</p></details>
       <details><summary>Can my supply house carry it?</summary><p>Have your counter call us at (603) 762-1850.</p></details>
+      <details><summary>Already have one? Tell us how it's working.</summary><p><a href="/review">Leave a review</a> and get $50 off your next order of $300 or more. Every customer who sends a review gets the code, whatever it says.</p></details>
       <details><summary>Who's behind it?</summary><p>Easy Way LLC is a family company in Marlborough, NH: Peter Forcier, the licensed HVAC technician who invented it, and Jeff and Jacob Forcier. The Catcher+ is made in the USA. Call (603) 762-1850, Monday&ndash;Friday, 9&ndash;5, and Peter answers.</p></details>
     </div>
   </section>
@@ -621,7 +643,7 @@
 <footer>
   <div class="wrap">
     <div><b style="color:#fff">Easy Way LLC</b> · Safety Made Simple · Marlborough, NH · <a href="tel:+16037621850" data-goatcounter-click="tap-to-call" data-goatcounter-title="Tapped phone number">(603) 762-1850</a> · <a href="mailto:EasyWay30LLC@gmail.com">EasyWay30LLC@gmail.com</a></div>
-    <div class="legal"><a href="/returns">Return policy</a> · © 2025–2026 Easy Way LLC. Extrol is a registered trademark of Amtrol Inc. Not affiliated. Shoulder-injury figure: NCCI (2023).</div>
+    <div class="legal"><a href="/returns">Return policy</a> · <a href="/review">Leave a review</a> · © 2025–2026 Easy Way LLC. Extrol is a registered trademark of Amtrol Inc. Not affiliated. Shoulder-injury figure: NCCI (2023).</div>
   </div>
 </footer>
 
@@ -647,7 +669,7 @@
     a.addEventListener('click', function () {
       var t = document.getElementById('cf-type'), q = document.getElementById('cf-qty');
       if (t && !t.value) t.value = 'Owner / service manager';
-      if (q && q.value === '1') q.value = '5–10';
+      if (q && q.value === '1') q.value = '10–19';
     });
   });
 
