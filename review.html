@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <title>Review the Catcher+ | Easy Way LLC</title>
-  <meta name="description" content="Bought a #30 Catcher+? Tell us how it's working for your crew and get $50 off your next order of $300 or more."/>
+  <meta name="description" content="For existing Easy Way customers: tell us how the #30 Catcher+ is working."/>
   <meta name="robots" content="noindex"/>
   <link rel="canonical" href="https://easyway30.com/review"/>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
@@ -69,16 +69,16 @@
 </header>
 <main>
   <div class="wrap">
-    <div class="eyebrow">For Catcher+ customers</div>
-    <h1>How's the Catcher+ working for your crew?</h1>
-    <p>Tell us in a sentence or two. Other heating companies want to hear it from someone who uses it, not from us.</p>
-    <div class="offer"><b>Get $50 off your next order of $300 or more.</b><br/>Every customer who sends a review gets the code, whatever the review says.</div>
+    <div class="eyebrow">For existing customers</div>
+    <h1>Tell us how the Catcher+ is working</h1>
+    <p>If your company already uses the Catcher+, we'd like to hear how it's going. A sentence or two is plenty.</p>
+    <div class="offer"><b>A thank-you for past customers: $50 off your next order of $300 or more.</b><br/>You'll see the code after you send your review. It works on accounts that have already ordered from us. Honest reviews only: good or bad, you'll get the code.</div>
 
     <div id="review-area">
       <form id="review-form" novalidate>
         <div class="row2">
           <div class="field"><label for="rv-name">Your name <span class="req" aria-hidden="true">*</span></label><input id="rv-name" name="name" autocomplete="name" required/></div>
-          <div class="field"><label for="rv-role">Your role <span class="req" aria-hidden="true">*</span></label><input id="rv-role" name="role" autocomplete="organization-title" placeholder="e.g. Service manager" required/></div>
+          <div class="field"><label for="rv-role">Your title <span class="req" aria-hidden="true">*</span></label><input id="rv-role" name="role" autocomplete="organization-title" placeholder="e.g. Service manager" required/></div>
         </div>
         <div class="row2">
           <div class="field"><label for="rv-company">Company <span class="req" aria-hidden="true">*</span></label><input id="rv-company" name="company" autocomplete="organization" required/></div>
@@ -89,7 +89,7 @@
           <input id="rv-email" name="email" type="email" autocomplete="email" required/>
           <p class="hint">The code works on the account you ordered with, so use that email.</p>
         </div>
-        <div class="field"><label for="rv-trucks">How many trucks have one? <span class="req" aria-hidden="true">*</span></label>
+        <div class="field"><label for="rv-trucks">How many of your trucks carry one? <span class="req" aria-hidden="true">*</span></label>
           <select id="rv-trucks" name="trucks_with_catcher" required><option value="">Select one</option><option>1</option><option>2–4</option><option>5–9</option><option>10–19</option><option>20+</option></select>
         </div>
         <div class="field">
@@ -97,8 +97,8 @@
           <textarea id="rv-review" name="review" required placeholder="How has it changed tank swaps for your techs?"></textarea>
         </div>
         <div class="consent">
-          <input type="checkbox" id="rv-consent" name="permission" value="Yes: Easy Way LLC may post this review with my first name, role and company name on easyway30.com" required/>
-          <label for="rv-consent">Easy Way LLC may post my review on easyway30.com with my first name, role and company name. <span class="req" aria-hidden="true">*</span></label>
+          <input type="checkbox" id="rv-consent" name="permission" value="Yes: Easy Way LLC may post this review with my first name, title and company name on easyway30.com" required/>
+          <label for="rv-consent">Easy Way LLC may post my review on easyway30.com with my first name, title and company name. <span class="req" aria-hidden="true">*</span></label>
         </div>
         <div class="hp" aria-hidden="true"><label for="rv-gotcha">Leave this empty</label><input id="rv-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"/></div>
         <input type="hidden" name="_subject" id="rv-subject" value="New Catcher+ review"/>
@@ -109,13 +109,13 @@
     </div>
 
     <div class="thanks" id="thanks" hidden tabindex="-1">
-      <h2>Thank you!</h2>
+      <h2>Thanks for the review.</h2>
       <p>Here's your code for $50 off your next order of $300 or more:</p>
       <div class="code-row">
         <span class="code" id="the-code">THANKYOU50</span>
         <button class="copy" type="button" id="copy-code">Copy code</button>
       </div>
-      <p class="terms">Enter it at checkout on <a href="/#buy">easyway30.com</a>. It works once per customer, on orders of $300 or more placed with the email you ordered with before.</p>
+      <p class="terms">Enter it at checkout on <a href="/#buy">easyway30.com</a>. It works once, on the account you've ordered with before.</p>
     </div>
   </div>
 </main>
@@ -138,7 +138,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = form.elements, need = [['name', 'your name'], ['role', 'your role'], ['company', 'your company'], ['town', 'your town and state'], ['email', 'the email you ordered with'], ['trucks_with_catcher', 'how many trucks have one'], ['review', 'your review']];
+    var f = form.elements, need = [['name', 'your name'], ['role', 'your title'], ['company', 'your company'], ['town', 'your town and state'], ['email', 'the email you ordered with'], ['trucks_with_catcher', 'how many of your trucks carry one'], ['review', 'your review']];
     for (var i = 0; i < need.length; i++) {
       if (!f[need[i][0]].value.trim()) return err('Please add ' + need[i][1] + '.', f[need[i][0]]);
     }
